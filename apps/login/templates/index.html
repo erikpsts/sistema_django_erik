@@ -1,0 +1,264 @@
+
+{% extends 'base_login.html' %}
+{% block title %}Login | Event Horizon{% endblock %}
+{% load static %}
+
+{% block content %}
+
+<style>
+    body {
+        min-height: 100vh;
+        background: linear-gradient(135deg, #ede7f6 0%, #d1c4e9 50%, #b39ddb 100%);
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .login-container {
+        min-height: 100vh;
+    }
+
+    .login-card {
+        background: rgba(255, 255, 255, 0.96);
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        border-radius: 24px;
+        box-shadow: 0 20px 60px rgba(74, 35, 110, 0.18);
+        overflow: hidden;
+        transition: transform 0.3s ease;
+    }
+
+    .login-card:hover {
+        transform: translateY(-4px);
+    }
+
+    .login-card-body {
+        padding: 45px 40px;
+    }
+
+    .login-logo {
+        max-height: 85px;
+        width: auto;
+        display: block;
+        margin: 0 auto;
+        object-fit: contain;
+    }
+
+    .brand-title {
+        color: #512080;
+        font-size: 30px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        text-align: center;
+        margin-top: 20px;
+        margin-bottom: 8px;
+    }
+
+    .brand-subtitle {
+        color: #82738f;
+        font-size: 14px;
+        text-align: center;
+        margin-bottom: 32px;
+    }
+
+    .form-label {
+        color: #5e4775 !important;
+        font-weight: 600;
+        font-size: 13px;
+        margin-bottom: 8px;
+    }
+
+    .form-control {
+        border: 1px solid #e2d7ed;
+        border-radius: 12px;
+        padding: 13px 15px;
+        background-color: #faf8fc;
+        transition: all 0.3s ease;
+    }
+
+    .form-control:focus {
+        background-color: #fff;
+        border-color: #9575cd;
+        box-shadow: 0 0 0 4px rgba(149, 117, 205, 0.15);
+    }
+
+    .form-control::placeholder {
+        color: #b5a9c0;
+        font-size: 14px;
+    }
+
+    .text-success {
+        color: #7b1fa2 !important;
+    }
+
+    .text-success:hover {
+        color: #512080 !important;
+    }
+
+    /* Botão roxo sólido */
+    .btn-success {
+        background: #7b1fa2 !important;
+        border: none !important;
+        border-radius: 12px !important;
+        padding: 14px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        box-shadow: 0 6px 15px rgba(106, 27, 154, 0.25);
+        transition: all 0.3s ease;
+    }
+
+    .btn-success:hover {
+        background: #6a1b9a !important;
+        transform: translateY(-2px);
+        box-shadow: 0 9px 20px rgba(106, 27, 154, 0.35);
+    }
+
+    .btn-success:active {
+        transform: scale(0.98);
+    }
+
+    .forgot-password {
+        font-size: 12px;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .register-text {
+        color: #8b7b99;
+        font-size: 13px;
+    }
+
+    .register-link {
+        color: #7b1fa2;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .register-link:hover {
+        color: #4a148c;
+        text-decoration: underline;
+    }
+
+    .login-divider {
+        width: 45px;
+        height: 4px;
+        background: linear-gradient(90deg, #ba68c8, #7b1fa2);
+        border-radius: 10px;
+        margin: 0 auto 18px;
+    }
+
+    @media (max-width: 576px) {
+        .login-card-body {
+            padding: 35px 25px;
+        }
+
+        .brand-title {
+            font-size: 26px;
+        }
+    }
+</style>
+
+<main class="container login-container d-flex align-items-center justify-content-center py-4">
+
+    <div class="row w-100 justify-content-center">
+
+        <div class="col-12 col-sm-10 col-md-7 col-lg-5 col-xl-4">
+
+            <div class="login-card">
+
+                <div class="login-card-body">
+
+                    <!-- Logo -->
+                    <figure class="text-center mb-3">
+                        <img
+                            src="{% static 'img/icone.png' %}"
+                            alt="Logo Event Horizon"
+                            class="img-fluid login-logo"
+                            onerror="if (!this.dataset.triedAlt) { this.dataset.triedAlt = '1'; this.src = '/static/img/icone.png'; } else { this.style.display = 'none'; }"
+                        >
+                    </figure>
+
+                    <!-- Identidade -->
+                    <h1 class="brand-title">
+                        Event Horizon
+                    </h1>
+
+                    <div class="login-divider"></div>
+
+                    <p class="brand-subtitle">
+                        Bem-vindo! Entre para continuar sua experiência.
+                    </p>
+
+                    <!-- Formulário -->
+                    <form method="POST">
+                        {% csrf_token %}
+
+                        <div class="mb-4">
+                            <label for="username" class="form-label">
+                                Usuário
+                            </label>
+
+                            <input
+                                type="text"
+                                id="username"
+                                name="username"
+                                class="form-control form-control-lg fs-6"
+                                placeholder="Digite seu usuário"
+                                required
+                                autofocus
+                            >
+                        </div>
+
+                        <div class="mb-4">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <label for="password" class="form-label">
+                                    Senha
+                                </label>
+
+                                <a href="#" class="forgot-password text-success">
+                                    Esqueceu a senha?
+                                </a>
+                            </div>
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                class="form-control form-control-lg fs-6"
+                                placeholder="Digite sua senha"
+                                required
+                            >
+                        </div>
+
+                        <!-- Botão -->
+                        <div class="d-grid mt-4 mb-4">
+                            <button
+                                type="submit"
+                                class="btn btn-success btn-lg fs-6"
+                            >
+                                Entrar
+                            </button>
+                        </div>
+
+                        <!-- Cadastro -->
+                        <p class="text-center register-text mb-0 mt-4">
+                            Não possui cadastro?
+                            <a href="" class="register-link">
+                                Cadastre-se
+                            </a>
+                        </p>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+            <p class="text-center mt-4 small" style="color: #705d83;">
+                © 2026 Event Horizon. Todos os direitos reservados.
+            </p>
+
+        </div>
+
+    </div>
+
+</main>
+
+{% endblock %}
