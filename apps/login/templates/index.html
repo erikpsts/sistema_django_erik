@@ -6,16 +6,19 @@
 {% block content %}
 
 <style>
+    /* Fundo em degradê lilás ocupando no mínimo 100% da altura da tela */
     body {
         min-height: 100vh;
         background: linear-gradient(135deg, #ede7f6 0%, #d1c4e9 50%, #b39ddb 100%);
         font-family: 'Segoe UI', sans-serif;
     }
 
+    /* Garante altura mínima de viewport para centralizar o conteúdo */
     .login-container {
         min-height: 100vh;
     }
 
+    /* Card principal de login com bordas arredondadas e sombra roxa suave */
     .login-card {
         background: rgba(255, 255, 255, 0.96);
         border: 1px solid rgba(255, 255, 255, 0.7);
@@ -25,14 +28,12 @@
         transition: transform 0.3s ease;
     }
 
-    .login-card:hover {
-        transform: translateY(-4px);
-    }
-
+    /* Espaçamento interno do card de login */
     .login-card-body {
         padding: 45px 40px;
     }
 
+    /* Limita a altura do logo e mantém proporção */
     .login-logo {
         max-height: 85px;
         width: auto;
@@ -41,6 +42,7 @@
         object-fit: contain;
     }
 
+    /* Título principal da marca */
     .brand-title {
         color: #512080;
         font-size: 30px;
@@ -51,6 +53,7 @@
         margin-bottom: 8px;
     }
 
+    /* Subtítulo da tela de login */
     .brand-subtitle {
         color: #82738f;
         font-size: 14px;
@@ -58,6 +61,7 @@
         margin-bottom: 32px;
     }
 
+    /* Rótulos dos campos do formulário */
     .form-label {
         color: #5e4775 !important;
         font-weight: 600;
@@ -65,6 +69,7 @@
         margin-bottom: 8px;
     }
 
+    /* Estilo base dos inputs */
     .form-control {
         border: 1px solid #e2d7ed;
         border-radius: 12px;
@@ -73,17 +78,20 @@
         transition: all 0.3s ease;
     }
 
+    /* Destaque ao focar no campo de entrada */
     .form-control:focus {
         background-color: #fff;
         border-color: #9575cd;
         box-shadow: 0 0 0 4px rgba(149, 117, 205, 0.15);
     }
 
+    /* Cor e tamanho do texto placeholder */
     .form-control::placeholder {
         color: #b5a9c0;
         font-size: 14px;
     }
 
+    /* Sobrescreve .text-success do Bootstrap para o tom roxo da marca */
     .text-success {
         color: #7b1fa2 !important;
     }
@@ -92,7 +100,7 @@
         color: #512080 !important;
     }
 
-    /* Botão roxo sólido */
+    /* Botão principal roxo sólido (sobrescreve .btn-success do Bootstrap) */
     .btn-success {
         background: #7b1fa2 !important;
         border: none !important;
@@ -104,27 +112,32 @@
         transition: all 0.3s ease;
     }
 
+    /* Elevação e escurecimento sutil ao passar o mouse no botão */
     .btn-success:hover {
         background: #6a1b9a !important;
         transform: translateY(-2px);
         box-shadow: 0 9px 20px rgba(106, 27, 154, 0.35);
     }
 
+    /* Feedback visual de clique no botão */
     .btn-success:active {
         transform: scale(0.98);
     }
 
+    /* Link "Esqueceu a senha?" */
     .forgot-password {
         font-size: 12px;
         font-weight: 600;
         text-decoration: none;
     }
 
+    /* Texto auxiliar de cadastro */
     .register-text {
         color: #8b7b99;
         font-size: 13px;
     }
 
+    /* Link "Cadastre-se" */
     .register-link {
         color: #7b1fa2;
         font-weight: 700;
@@ -136,6 +149,7 @@
         text-decoration: underline;
     }
 
+    /* Barra decorativa em degradê abaixo do título */
     .login-divider {
         width: 45px;
         height: 4px;
@@ -144,6 +158,7 @@
         margin: 0 auto 18px;
     }
 
+    /* Ajustes de espaçamento e tipografia em telas pequenas */
     @media (max-width: 576px) {
         .login-card-body {
             padding: 35px 25px;
@@ -155,17 +170,19 @@
     }
 </style>
 
+<!-- Container principal centralizado com Flexbox do Bootstrap -->
 <main class="container login-container d-flex align-items-center justify-content-center py-4">
 
     <div class="row w-100 justify-content-center">
 
+        <!-- Coluna responsiva que ajusta a largura conforme o tamanho da tela -->
         <div class="col-12 col-sm-10 col-md-7 col-lg-5 col-xl-4">
 
             <div class="login-card">
 
                 <div class="login-card-body">
 
-                    <!-- Logo -->
+                    <!-- Logo com fallback caso o arquivo estático falhe no carregamento -->
                     <figure class="text-center mb-3">
                         <img
                             src="{% static 'img/icone.png' %}"
@@ -175,7 +192,7 @@
                         >
                     </figure>
 
-                    <!-- Identidade -->
+                    <!-- Identidade visual e mensagem de boas-vindas -->
                     <h1 class="brand-title">
                         Event Horizon
                     </h1>
@@ -186,10 +203,12 @@
                         Bem-vindo! Entre para continuar sua experiência.
                     </p>
 
-                    <!-- Formulário -->
+                    <!-- Formulário de login enviado via POST -->
                     <form method="POST">
+                        <!-- Token de segurança contra CSRF do Django -->
                         {% csrf_token %}
 
+                        <!-- Campo de usuário -->
                         <div class="mb-4">
                             <label for="username" class="form-label">
                                 Usuário
@@ -206,6 +225,7 @@
                             >
                         </div>
 
+                        <!-- Campo de senha e link de recuperação -->
                         <div class="mb-4">
                             <div class="d-flex justify-content-between align-items-center">
                                 <label for="password" class="form-label">
@@ -227,7 +247,7 @@
                             >
                         </div>
 
-                        <!-- Botão -->
+                        <!-- Botão de envio em largura total -->
                         <div class="d-grid mt-4 mb-4">
                             <button
                                 type="submit"
@@ -237,11 +257,11 @@
                             </button>
                         </div>
 
-                        <!-- Cadastro -->
+                        <!-- Link para a tela de cadastro de novo usuário -->
                         <p class="text-center register-text mb-0 mt-4">
                             Não possui cadastro?
-                            <a href="" class="register-link">
-                                Cadastre-se
+                            <a href="{% url 'novo_usuario' %}" class="register-link">
+                                Cadastre-se 
                             </a>
                         </p>
 
@@ -251,6 +271,7 @@
 
             </div>
 
+            <!-- Rodapé de direitos autorais -->
             <p class="text-center mt-4 small" style="color: #705d83;">
                 © 2026 Event Horizon. Todos os direitos reservados.
             </p>

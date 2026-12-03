@@ -1,0 +1,63 @@
+{% extends 'base_login.html' %}
+{% block title %}Cadastrar novo usuário{% endblock %}
+{% load static %}
+{% block content %}
+    <main class="container vh-100">
+        <h1 class="mt-5">
+            Cadastrar novo usuário
+        </h1>
+        <hr>
+        {% if error %}<p>{{ error }}</p>{% endif %}
+        <form method="POST">
+            {% csrf_token %}
+            <div class="row">
+                <div class="col-12 col-md-6 col-lg-4 mb-3">
+                    <label for="first_name" class="form-label">
+                        Primeiro nome:
+                    </label>
+                    <input type="text" class="form-control" name="first_name" required>
+                </div>
+                <div class="col-12 col-md-6 col-lg-8 mb-3">
+                    <label for="last_name" class="form-label">
+                        Sobrenome:
+                    </label>
+                    <input type="text" class="form-control" name="last_name" required>
+                </div>
+                <div class="col-12 col-md-6 mb-3">
+                    <label for="username" class="form-label">
+                        Nome de usuário/Login:
+                    </label>
+                    <input type="text" class="form-control" name="username" required>
+                </div>
+                <div class="col-12 col-md-6 mb-3">
+                    <label for="email" class="form-label">
+                        E-mail:
+                    </label>
+                    <input type="email" class="form-control" nome="email" required>
+                </div>
+                <div class="col-12 col-md-6 mb-3">
+                    <label for="password" class="form-label">
+                        Senha:
+                    </label>
+                    <input type="password" class="form-control" name="password" required>
+                </div>
+                <div class="col-12 col-md-6 mb-3">
+                    <label for="confirm_password" class="form-label">
+                        Confirme a senha:
+                    </label>
+                    <input type="password" class="form-control" name="confirm_password" required>
+                </div>
+            </div>
+            <div class="row">
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-primary">
+                        Cadastrar Novo Usuário
+                    </button>
+                </div>
+                <p class="mt-3">
+                    Já possui cadastro? 
+                    <a href="{% url 'index' %}">Faça o login</a>. </p>
+            </div>
+        </form>
+    </main>
+{% endblock %}
