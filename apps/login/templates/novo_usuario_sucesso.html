@@ -3,6 +3,6 @@
 {% block content %}
      <script>
           alert("Novo usuário cadastrado com sucesso!");
-          href.location = "/";
+          window.location.href = "{% url 'index' %}"
      </script>
 {% endblock %}
