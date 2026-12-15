@@ -1,0 +1,8 @@
+{% extends 'base_eventos.html' %}
+{% block title %}Evento alterado com sucesso{% endblock %}
+{% block content %}
+    <script>
+        alert('Evento alterado com sucesso');
+        window.location.href = "{% url 'home' %}";
+    </script>
+{% endblock %}

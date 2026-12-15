@@ -1,5 +1,36 @@
 {% extends 'base_eventos.html' %}
 {% block title %}Home Page{% endblock %}
 {% block content %}
-    <h1>Eventos Home Page</h1>
+    <div class="row mt-5">
+        <div class="col">
+            <h1>Olá, {{ user.username }}, bem-vindo!</h1>
+        </div>
+    </div>
+    <hr>
+    <div class="row mt-5">
+        <div class="col">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2>Lista de eventos</h2>
+                <a href="{% url 'novo_evento' %}" class="btn btn-success">Novo Evento</a>
+            </div>
+            <ul>
+                {% for evento in eventos %}
+                    <li class="mb-2">
+                        {{ evento.codigo_evento }} |
+                        {{ evento.nome }} |
+                        {{ evento.local }} |
+                        {{ evento.data_evento|date:"d/m/Y" }} |
+                        {{ evento.horario|time:"H:i" }} |
+                        <a href="{% url 'alterar_evento' evento.codigo_evento %}" class="btn btn-sm btn-primary">Alterar</a>
+                        <form action="{% url 'excluir_evento' evento.codigo_evento %}" method="POST" class="d-inline" onsubmit="return confirm('Tem certeza que deseja excluir o evento {{ evento.nome|escapejs }}? Esta ação não poderá ser desfeita.');">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-sm btn-danger">Excluir</button>
+                        </form>
+                    </li>
+                {% empty %}
+                    <li>Nenhum evento cadastrado.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
 {% endblock %}

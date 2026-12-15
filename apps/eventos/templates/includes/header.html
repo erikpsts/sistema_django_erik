@@ -1,46 +1,41 @@
-
 <nav class="navbar navbar-expand-lg" style="background-color: #E6D9F5;" data-bs-theme="light">
   <div class="container-fluid">
-    <a class="navbar-brand fw-bold" href="#">Navbar</a>
+    <a class="navbar-brand fw-bold" href="{% url 'home' %}">Event Horizon</a>
 
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Alternar navegação">
       <span class="navbar-toggler-icon"></span>
     </button>
 
     <div class="collapse navbar-collapse" id="navbarSupportedContent">
       <ul class="navbar-nav me-auto mb-2 mb-lg-0">
         <li class="nav-item">
-          <a class="nav-link active" aria-current="page" href="#">Home</a>
+          <a class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}" href="{% url 'home' %}">Home</a>
         </li>
 
         <li class="nav-item">
-          <a class="nav-link" href="#">Link</a>
+          <a class="nav-link {% if request.resolver_match.url_name == 'novo_evento' %}active{% endif %}" href="{% url 'novo_evento' %}">Novo Evento</a>
         </li>
 
         <li class="nav-item dropdown">
           <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-            Dropdown
+            Mais opções
           </a>
-
           <ul class="dropdown-menu">
-            <li><a class="dropdown-item" href="#">Action</a></li>
-            <li><a class="dropdown-item" href="#">Another action</a></li>
-            <li><hr class="dropdown-divider"></li>
-            <li><a class="dropdown-item" href="#">Something else here</a></li>
+            <li><a class="dropdown-item" href="{% url 'home' %}">Listar eventos</a></li>
+            <li><a class="dropdown-item" href="{% url 'novo_evento' %}">Cadastrar evento</a></li>
           </ul>
-        </li>
-
-        <li class="nav-item">
-          <a class="nav-link disabled" aria-disabled="true">Disabled</a>
         </li>
       </ul>
 
-      <form class="d-flex" role="search">
-        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
-        <button class="btn btn-outline-dark" type="submit">Search</button>
+      <form class="d-flex" role="search" method="get" action="{% url 'home' %}">
+        <input class="form-control me-2" type="search" name="q" value="{{ request.GET.q }}" placeholder="Buscar evento..." aria-label="Buscar">
+        <button class="btn btn-outline-dark" type="submit">Buscar</button>
       </form>
 
-      <a href="{% url 'logout' %}" class="btn btn-danger ms-3">Sair</a>
+      <form method="post" action="{% url 'logout' %}" class="d-inline ms-lg-3 mt-2 mt-lg-0">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Sair</button>
+      </form>
     </div>
   </div>
 </nav>
