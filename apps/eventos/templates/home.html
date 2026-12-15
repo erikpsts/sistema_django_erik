@@ -1,36 +1,55 @@
 {% extends 'base_eventos.html' %}
 {% block title %}Home Page{% endblock %}
 {% block content %}
-    <div class="row mt-5">
+    <div class="row mt-3 mt-md-5">
         <div class="col">
-            <h1>Olá, {{ user.username }}, bem-vindo!</h1>
+            <h1 class="fs-2 fs-md-1">Olá, {{ user.username }}, bem-vindo!</h1>
         </div>
     </div>
     <hr>
-    <div class="row mt-5">
+    <div class="row mt-3 mt-md-4">
         <div class="col">
-            <div class="d-flex justify-content-between align-items-center mb-3">
-                <h2>Lista de eventos</h2>
-                <a href="{% url 'novo_evento' %}" class="btn btn-success">Novo Evento</a>
+            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-3">
+                <h2 class="fs-4 fs-md-2 mb-0">Lista de eventos</h2>
+                <a href="{% url 'novo_evento' %}" class="btn btn-success text-nowrap">Novo Evento</a>
             </div>
-            <ul>
-                {% for evento in eventos %}
-                    <li class="mb-2">
-                        {{ evento.codigo_evento }} |
-                        {{ evento.nome }} |
-                        {{ evento.local }} |
-                        {{ evento.data_evento|date:"d/m/Y" }} |
-                        {{ evento.horario|time:"H:i" }} |
-                        <a href="{% url 'alterar_evento' evento.codigo_evento %}" class="btn btn-sm btn-primary">Alterar</a>
-                        <form action="{% url 'excluir_evento' evento.codigo_evento %}" method="POST" class="d-inline" onsubmit="return confirm('Tem certeza que deseja excluir o evento {{ evento.nome|escapejs }}? Esta ação não poderá ser desfeita.');">
-                            {% csrf_token %}
-                            <button type="submit" class="btn btn-sm btn-danger">Excluir</button>
-                        </form>
-                    </li>
-                {% empty %}
-                    <li>Nenhum evento cadastrado.</li>
-                {% endfor %}
-            </ul>
+
+            <div class="table-responsive">
+                <table class="table table-striped table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col">Código</th>
+                            <th scope="col">Nome</th>
+                            <th scope="col">Local</th>
+                            <th scope="col">Data</th>
+                            <th scope="col">Horário</th>
+                            <th scope="col" class="text-end">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for evento in eventos %}
+                            <tr>
+                                <td>{{ evento.codigo_evento }}</td>
+                                <td>{{ evento.nome }}</td>
+                                <td>{{ evento.local }}</td>
+                                <td class="text-nowrap">{{ evento.data_evento|date:"d/m/Y" }}</td>
+                                <td class="text-nowrap">{{ evento.horario|time:"H:i" }}</td>
+                                <td class="text-end text-nowrap">
+                                    <a href="{% url 'alterar_evento' evento.codigo_evento %}" class="btn btn-sm btn-primary">Alterar</a>
+                                    <form action="{% url 'excluir_evento' evento.codigo_evento %}" method="POST" class="d-inline" onsubmit="return confirm('Tem certeza que deseja excluir o evento {{ evento.nome|escapejs }}? Esta ação não poderá ser desfeita.');">
+                                        {% csrf_token %}
+                                        <button type="submit" class="btn btn-sm btn-danger">Excluir</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="6" class="text-center py-4 text-body-secondary">Nenhum evento cadastrado.</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
         </div>
     </div>
 {% endblock %}

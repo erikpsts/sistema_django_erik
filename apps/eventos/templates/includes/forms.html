@@ -1,5 +1,5 @@
-<div class="row mt-5">
-    <div class="col-12 mb-3">
+<div class="row g-3 mt-3 mt-md-4">
+    <div class="col-12">
         <label for="{{ form.nome.id_for_label }}" class="form-label">Nome:</label>
         {{ form.nome }}
         {% if form.nome.errors %}
@@ -7,7 +7,7 @@
         {% endif %}
     </div>
 
-    <div class="col-12 col-md-6 mb-3">
+    <div class="col-12 col-md-6">
         <label for="{{ form.local.id_for_label }}" class="form-label">Local:</label>
         {{ form.local }}
         {% if form.local.errors %}
@@ -15,7 +15,7 @@
         {% endif %}
     </div>
 
-    <div class="col-12 col-md-3 mb-3">
+    <div class="col-12 col-sm-6 col-md-3">
         <label for="{{ form.data_evento.id_for_label }}" class="form-label">Data do evento:</label>
         {{ form.data_evento }}
         {% if form.data_evento.errors %}
@@ -23,7 +23,7 @@
         {% endif %}
     </div>
 
-    <div class="col-12 col-md-3 mb-3">
+    <div class="col-12 col-sm-6 col-md-3">
         <label for="{{ form.horario.id_for_label }}" class="form-label">Horário do evento:</label>
         {{ form.horario }}
         {% if form.horario.errors %}
